@@ -1,29 +1,44 @@
-# Garvit Gupta — portfolio
+# Garvit Gupta, GenAI Engineer
 
-Personal site built with [Astro](https://astro.build), deployed free on GitHub Pages.
+Source code for my personal portfolio.
 
-## Edit content
+**Live site:** https://garvit586.github.io
 
-Everything you'd normally change (bio, roles, projects, skills, links) is in
-[`src/data/content.ts`](src/data/content.ts). Put your resume at `public/resume.pdf`.
+I'm a GenAI engineer at Capgemini in Gurugram. I build production AI systems: multimodal RAG, LLM fine-tuning, agentic pipelines and synthetic data generation. The site covers my experience, selected projects and the tools I work with.
+
+## Contact
+
+- Email: guptagarvit009@gmail.com
+- LinkedIn: [garvit-gupta-7020341b3](https://www.linkedin.com/in/garvit-gupta-7020341b3/)
+- GitHub: [garvit586](https://github.com/garvit586)
+
+## Tech
+
+- [Astro](https://astro.build) generates a static site with no client-side framework.
+- Plain CSS with the Geist and Geist Mono typefaces.
+- GitHub Actions builds the site and deploys it to GitHub Pages on every push to `main`.
 
 ## Run locally
 
+Requires Node.js 20 or later.
+
 ```bash
 npm install
-npm run dev      # http://localhost:4321
+npm run dev
 ```
 
-## Deploy (one-time setup)
+Then open http://localhost:4321.
 
-1. Create a **public** GitHub repo named exactly `garvit586.github.io`.
-2. Push this folder to its `main` branch.
-3. In the repo: **Settings → Pages → Source → GitHub Actions**.
+## Project structure
 
-Every push to `main` then rebuilds and publishes the site to
-https://garvit586.github.io via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
+```
+src/
+  data/content.ts     All site text: profile, experience, projects, skills
+  components/         Page sections (hero, experience, projects, stack, contact)
+  layouts/Base.astro  HTML head, SEO and social preview tags
+  styles/global.css   Colours, type scale and shared styles
+public/               Resume, favicon, preview image and project media
+.github/workflows/    Deployment to GitHub Pages
+```
 
-### Custom domain (optional)
-
-Buy a domain, add it under **Settings → Pages → Custom domain**, add the DNS records GitHub shows,
-and change `site` in `astro.config.mjs` to the new URL.
+To update the content, edit `src/data/content.ts`.
