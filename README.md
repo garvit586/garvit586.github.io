@@ -20,7 +20,7 @@ I'm a GenAI engineer at Capgemini in Gurugram. I build production AI systems: mu
 
 ## Run locally
 
-Requires Node.js 20 or later.
+Requires Node.js 22.23 or later.
 
 ```bash
 npm install
