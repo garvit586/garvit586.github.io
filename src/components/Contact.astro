@@ -1,0 +1,39 @@
+---
+import { profile } from '../data/content';
+const year = new Date().getFullYear();
+---
+<section class="section wrap contact" id="contact">
+  <h2>Have a hard ML problem that needs to ship?</h2>
+  <p class="lede">I'm happy to talk about GenAI systems, RAG, agents or roles where I can own something end to end.</p>
+  <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
+  <ul class="links">
+    <li><a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href={profile.github} target="_blank" rel="noopener">GitHub</a></li>
+    <li><a href={profile.resume} target="_blank" rel="noopener">Resume (PDF)</a></li>
+  </ul>
+</section>
+
+<footer class="wrap footer">
+  <p>© {year} {profile.name}. Built with Astro, hosted on GitHub Pages.</p>
+</footer>
+
+<style>
+  .contact { border-top: 1px solid var(--line); }
+  h2 { font-size: var(--step-2); max-width: 22ch; }
+  .lede { margin-top: 1rem; color: var(--muted); max-width: 52ch; }
+  .email {
+    display: inline-block;
+    margin-top: 2.25rem;
+    font-size: clamp(1.5rem, 1rem + 2.6vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    border-bottom: 2px solid var(--retrieve);
+    overflow-wrap: anywhere;
+  }
+  .email:hover { color: var(--retrieve); }
+  .links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+  .links a { color: var(--muted); text-underline-offset: 4px; }
+  .links a:hover { color: var(--text); }
+  .footer { padding-block: 2rem 3rem; color: var(--muted); font-size: 0.8125rem; }
+</style>

@@ -1,0 +1,188 @@
+---
+import { projects, profile } from '../data/content';
+
+const [feature, ...rest] = projects;
+---
+<section class="section wrap" id="work">
+  <div class="section-head">
+    <h2>Selected work</h2>
+    <p>Personal projects with public code. Work done for employers is under Experience.</p>
+  </div>
+
+  <article class="feature">
+    <div class="feature-main">
+      <h3>{feature.name}</h3>
+      <p class="summary">{feature.summary}</p>
+      {feature.metrics && (
+        <dl class="metrics">
+          {feature.metrics.map((m) => (
+            <div>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {feature.details && (
+        <ul class="details">
+          {feature.details.map((d) => <li>{d}</li>)}
+        </ul>
+      )}
+      <ul class="tags">{feature.stack.map((s) => <li>{s}</li>)}</ul>
+      <div class="links">
+        {feature.live && (
+          <a class="btn btn-primary" href={feature.live.url} target="_blank" rel="noopener">
+            <span class="live-dot" aria-hidden="true"></span>{feature.live.label}
+          </a>
+        )}
+        {feature.repo && <a class="btn" href={feature.repo} target="_blank" rel="noopener">View code</a>}
+      </div>
+    </div>
+    {feature.media && (
+      <figure class="clip">
+        <video
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster={feature.media.poster}
+          aria-label={feature.media.label}
+          width="360"
+          height="640"
+        >
+          <source src={feature.media.video} type="video/mp4" />
+        </video>
+        <figcaption>{feature.media.label}</figcaption>
+      </figure>
+    )}
+  </article>
+
+  <div class="grid">
+    {rest.map((p) => (
+      <article class:list={['card', p.size]}>
+        <h3>
+          {p.repo
+            ? <a href={p.repo} target="_blank" rel="noopener">{p.name}<span class="sr-only"> (code on GitHub)</span></a>
+            : p.name}
+        </h3>
+        <p class="summary">{p.summary}</p>
+        {p.details && (
+          <ul class="details">{p.details.map((d) => <li>{d}</li>)}</ul>
+        )}
+        <ul class="tags">{p.stack.map((s) => <li>{s}</li>)}</ul>
+      </article>
+    ))}
+  </div>
+
+  <p class="more">
+    More on GitHub: QLoRA fine-tuning notebooks, CrewAI agents, YOLO deployments, an MLOps pipeline with DVC and a medical RAG chatbot. See{' '}
+    <a href={profile.github} target="_blank" rel="noopener">all repositories</a>.
+  </p>
+</section>
+
+<style>
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background:
+      radial-gradient(600px 260px at 100% 0%, rgba(255, 184, 107, 0.08), transparent 70%),
+      var(--panel);
+  }
+  .feature h3 { font-size: var(--step-2); }
+  .feature .summary { margin-top: 1rem; font-size: 1.0625rem; color: #c3c9db; max-width: 58ch; }
+  .details {
+    margin: 1.25rem 0 1.5rem;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    max-width: 64ch;
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #e5484d; }
+
+  .metrics { margin: 1.75rem 0 0; display: flex; flex-wrap: wrap; gap: 1.25rem 2.5rem; }
+  .metrics div { max-width: 12rem; justify-content: flex-end; }
+  .metrics div { display: flex; flex-direction: column-reverse; gap: 0.15rem; }
+  .metrics dt { color: var(--muted); font-size: 0.875rem; }
+  .metrics dd {
+    margin: 0;
+    font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--generate);
+  }
+
+  .clip { margin: 0; }
+  .clip video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--ink);
+  }
+  .clip figcaption { margin-top: 0.6rem; font-size: 0.8125rem; color: var(--muted); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .card.wide { grid-column: span 2; }
+  .card h3 { font-size: var(--step-1); }
+  .card h3 a { text-decoration: none; }
+  .card h3 a:hover { color: var(--retrieve); text-decoration: underline; text-underline-offset: 4px; }
+  .card .summary { color: var(--muted); font-size: 0.9375rem; }
+  .card .details { margin: 0; }
+  .card .tags { margin-top: auto; padding-top: 0.5rem; }
+
+  .more { margin-top: 2rem; color: var(--muted); font-size: 0.9375rem; }
+  .more a { color: var(--retrieve); }
+
+  @media (max-width: 900px) {
+    .feature { grid-template-columns: 1fr; }
+    .clip { max-width: 240px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    .card.wide { grid-column: auto; }
+  }
+</style>
+
+<script>
+  // Play the demo clip only while it is on screen. People who prefer reduced motion get controls instead.
+  const video = document.querySelector<HTMLVideoElement>('.clip video');
+  if (video) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.controls = true;
+    } else {
+      new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) video.play().catch(() => (video.controls = true));
+          else video.pause();
+        },
+        { threshold: 0.4 },
+      ).observe(video);
+    }
+  }
+</script>

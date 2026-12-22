@@ -1,0 +1,179 @@
+---
+import { profile, heroTrace } from '../data/content';
+
+// Split the headline into word tokens (keeping the trailing space) for the streaming effect.
+const tokens = profile.headline.match(/\S+\s*/g) ?? [profile.headline];
+---
+<section class="hero wrap" id="top">
+  <div class="copy">
+    <p class="status">
+      <span class="dot" aria-hidden="true"></span>
+      {profile.role} at {profile.company}, {profile.location}
+    </p>
+
+    <h1 class="headline" aria-label={profile.headline}>
+      {tokens.map((t, i) => (
+        <span class="tok" aria-hidden="true" style={`--i:${i}`}>{t}</span>
+      ))}<span class="caret" aria-hidden="true"></span>
+    </h1>
+
+    <p class="intro">{profile.intro}</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="#work">See my work</a>
+      <a class="btn" href={profile.github} target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href={profile.resume} target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </div>
+
+  <figure class="trace" aria-labelledby="trace-caption">
+    <div class="trace-query">
+      <span class="mono prompt" aria-hidden="true">&gt;</span>
+      <span>{heroTrace.query}</span>
+    </div>
+    <ol class="spans">
+      {heroTrace.spans.map((s, i) => (
+        <li class:list={['span', s.kind]} style={`--start:${s.start}%; --w:${s.width}%; --i:${i}`}>
+          <span class="span-label mono">{s.name}</span>
+          <span class="span-tool">{s.tool}</span>
+          <span class="track" aria-hidden="true"><span class="bar"></span></span>
+        </li>
+      ))}
+    </ol>
+    <figcaption id="trace-caption">
+      <span class="key"><span class="swatch retrieve"></span>Retrieval</span>
+      <span class="key"><span class="swatch generate"></span>Generation</span>
+      <span class="what">How a question moves through the multimodal RAG system I built at Capgemini</span>
+    </figcaption>
+  </figure>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+    min-height: min(100svh, 920px);
+    padding-top: 7rem;
+    padding-bottom: 4rem;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: 1.75rem;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--generate);
+    box-shadow: 0 0 0 4px rgba(255, 184, 107, 0.15);
+  }
+
+  .headline {
+    font-size: var(--step-3);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    max-width: 14ch;
+  }
+  /* Tokens appear one after another, like a streamed model response. */
+  .tok {
+    opacity: 0;
+    animation: tok-in 0.01s linear forwards;
+    animation-delay: calc(0.25s + var(--i) * 0.11s);
+  }
+  .caret {
+    display: inline-block;
+    width: 0.08em;
+    height: 0.85em;
+    margin-left: 0.04em;
+    vertical-align: -0.06em;
+    background: var(--retrieve);
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes tok-in { to { opacity: 1; } }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .intro {
+    margin-top: 1.75rem;
+    font-size: 1.125rem;
+    color: var(--muted);
+    max-width: 52ch;
+  }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
+
+  /* Trace panel */
+  .trace {
+    margin: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: linear-gradient(180deg, var(--panel), rgba(16, 22, 42, 0.6));
+  }
+  .trace-query {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 8px;
+    background: var(--ink);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .prompt { color: var(--retrieve); }
+
+  .spans { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+  .span {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 0.9rem;
+    align-items: center;
+  }
+  .span-label { font-size: 0.75rem; color: var(--text); grid-row: 1 / span 2; }
+  .span-tool { font-size: 0.75rem; color: var(--muted); line-height: 1.2; }
+  .track { position: relative; height: 8px; margin-top: 0.25rem; }
+  .bar {
+    position: absolute;
+    left: var(--start);
+    width: var(--w);
+    height: 100%;
+    border-radius: 3px;
+    background: var(--retrieve);
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: grow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: calc(1.2s + var(--start) * 0.02s);
+  }
+  .generate .bar { background: var(--generate); }
+  @keyframes grow { to { transform: scaleX(1); } }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .key { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; }
+  .swatch.retrieve { background: var(--retrieve); }
+  .swatch.generate { background: var(--generate); }
+  .what { flex-basis: 100%; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 8rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tok { opacity: 1; }
+    .bar { transform: none; }
+  }
+</style>
